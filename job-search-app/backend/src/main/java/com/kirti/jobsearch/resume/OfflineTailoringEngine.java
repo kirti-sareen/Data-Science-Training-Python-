@@ -109,8 +109,10 @@ public class OfflineTailoringEngine implements TailoringEngine {
         Map<String, Integer> counts = new HashMap<>();
         Matcher m = WORD.matcher(text);
         while (m.find()) {
-            String w = m.group().toLowerCase(Locale.ROOT);
-            if (!STOPWORDS.contains(w)) {
+            // Trailing sentence punctuation would split "spark." and "spark"
+            // into different tokens; "+"/"#" are kept for c++/c#.
+            String w = m.group().toLowerCase(Locale.ROOT).replaceAll("[./-]+$", "");
+            if (w.length() > 2 && !STOPWORDS.contains(w)) {
                 counts.merge(w, 1, Integer::sum);
             }
         }
