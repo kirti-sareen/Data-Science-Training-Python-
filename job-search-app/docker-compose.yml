@@ -1,0 +1,17 @@
+# Local PostgreSQL for running the backend with the `postgres` profile:
+#   docker compose up -d
+#   cd backend && SPRING_PROFILES_ACTIVE=postgres mvn spring-boot:run
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: jobsearch
+      POSTGRES_USER: jobsearch
+      POSTGRES_PASSWORD: jobsearch
+    ports:
+      - "5432:5432"
+    volumes:
+      - jobsearch-pgdata:/var/lib/postgresql/data
+
+volumes:
+  jobsearch-pgdata:
